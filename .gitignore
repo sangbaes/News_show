@@ -1,0 +1,32 @@
+# ── 비밀 값 / 자격증명 (절대 커밋 금지) ──
+.env
+*/.env
+worker/.env
+secrets/
+**/*-firebase-adminsdk-*.json
+**/serviceAccount*.json
+firebase-debug.log
+
+# ── 생성물 / 로그 ──
+worker/logs/
+worker/briefing/*.aiff
+worker/briefing/*.txt
+worker/output/
+worker/daemon.log
+worker/worker.pid
+
+# ── Python ──
+worker/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ── iOS Firebase 클라이언트 설정 (API 키 포함) ──
+**/GoogleService-Info.plist
+
+# ── 빌드/출력 아티팩트 ──
+mnt/
+
+# ── 기타 ──
+.DS_Store
+=*

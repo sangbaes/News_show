@@ -1,0 +1,37 @@
+# ── 관심 분야(뉴스 수집 키워드) ──
+# 여기 목록을 고치면 다음 새벽 실행부터 반영된다.
+# 비우면([]) Firestore users 컬렉션에서 로드(구 iOS 방식).
+keywords:
+  - "해외 건설수주"
+  - "건축구조설계"
+  - "분당 재건축"
+  - "테슬라"
+  - "AI"
+  - "local LLM"
+  - "소프트웨어 개발 창업"
+
+# 비밀 값은 worker/.env 에서 주입 (${VAR}). config.yaml 은 git 커밋 가능.
+naver:
+  client_id: "${NAVER_CLIENT_ID}"
+  client_secret: "${NAVER_CLIENT_SECRET}"
+
+firestore:
+  project_id: "sb-newsshow"
+  credentials_path: "../secrets/sb-newsshow-46d4f733d691.json"
+
+ollama:
+  model: "gpt-oss:20b"       # 요약·추천용 (빠름)
+  endpoint: "http://localhost:11434/api/generate"
+
+# 로컬 아침 브리핑 (macOS say · OpenAI 불필요)
+briefing:
+  model: "qwen3.8:27b"       # 브리핑 원고 전용 (품질↑, 호출 1회라 느려도 OK)
+  voice: "Yuna (Premium)"    # macOS 음성 (say -v '?' 로 목록 확인)
+  rate: 180                   # 낭독 속도 (words/min)
+  top_n: 8                    # 브리핑에 담을 상위 기사 수
+  output_dir: "briefing"      # worker/ 기준 상대 경로
+
+worker:
+  max_articles_per_keyword: 5
+  schedule_time: "05:00"
+  ttl_days: 30
